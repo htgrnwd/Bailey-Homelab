@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  atm9_server:
+    build: ~/homelab_data/docker-files/minecraft/1.20.1_ATM9
+    container_name: atm9_minecraft_server
+    volumes:
+      - ~/homelab_data/minecraft/1.20.1_ATM9:/minecraft
+    restart: unless-stopped
+    environment:
+      EULA: "TRUE"
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.tcp.routers.mc25565.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.mc25565.entrypoints=mc25565"
+      - "traefik.tcp.services.mc25565.loadbalancer.server.port=25565"
+
+networks:
+  web:
+    external: true

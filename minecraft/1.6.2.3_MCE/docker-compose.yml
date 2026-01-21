@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  minecraft:
+    build: ~/homelab_data/docker-files/minecraft/1.6.2.3_MCE
+    container_name: minecraft_server_1.6.2.3_MCE
+    volumes:
+      - ~/homelab_data/minecraft/1.6.2.3_MCE:/minecraft
+    restart: unless-stopped
+    environment:
+      EULA: "TRUE"
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.tcp.routers.mc4183.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.mc4183.entrypoints=mc4183"
+      - "traefik.tcp.services.mc4183.loadbalancer.server.port=4183"
+
+networks:
+  web:
+    external: true

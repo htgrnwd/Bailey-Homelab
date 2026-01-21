@@ -1,0 +1,18 @@
+services:
+  nginx:
+    image: nginx:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.nginx.rule=Host(`web.redstone.ie`)"
+      - "traefik.http.routers.nginx.entrypoints=websecure"
+      - "traefik.http.routers.nginx.tls.certresolver=le"
+      - "traefik.http.services.nginx.loadbalancer.server.port=80"
+    volumes:
+      - /home/mad/homelab_data/nginx/conf:/etc/nginx/conf.d:ro
+      - /home/mad/homelab_data/nginx/html:/etc/nginx/html:ro
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

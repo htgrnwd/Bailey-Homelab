@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  minecraft:
+    build: ~/homelab_data/docker-files/minecraft/1.21.10_MC
+    container_name: minecraft_server_1.21.10_MC
+    volumes:
+      - ~/homelab_data/minecraft/1.21.10_MC:/minecraft
+    restart: unless-stopped
+    environment:
+      EULA: "TRUE"
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.tcp.routers.mc25565.rule=HostSNI(`*`)"
+      - "traefik.tcp.routers.mc25565.entrypoints=mc25565"
+      - "traefik.tcp.services.mc25565.loadbalancer.server.port=25565"
+
+networks:
+  web:
+    external: true
