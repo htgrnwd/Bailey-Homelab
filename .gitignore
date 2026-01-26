@@ -1,0 +1,6 @@
+# Traefik Let's Encrypt secrets
+traefik/letsencrypt/acme.json
+
+# Optional: ignore all JSON secrets
+**/secrets/*.json
+**/private/*.json
